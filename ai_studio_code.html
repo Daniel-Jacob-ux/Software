@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jacob Daniel —Software Developer & Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-page: #fafafb;
+      --bg-card: #ffffff;
+      --text-main: #18181b;
+      --text-muted: #52525b;
+      --text-light: #71717a;
+      --accent: #5b46e5;
+      --accent-hover: #4834d4;
+      --accent-soft: #ebe8fc;
+      --blob-bg: #ded8f8;
+      --border-light: #ececf1;
+      --shadow-card: 0 10px 30px rgba(24, 24, 27, 0.04);
+      --shadow-hover: 0 16px 36px rgba(91, 70, 229, 0.09);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Pastel Mesh Gradient Surfaces ---------- */
+    .pastel-hero-wrap {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(244, 214, 226, 0.72) 0%, transparent 42%),
+        radial-gradient(circle at 86% 16%, rgba(196, 232, 230, 0.78) 0%, transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(242, 231, 203, 0.65) 0%, transparent 38%),
+        radial-gradient(circle at 22% 85%, rgba(235, 228, 248, 0.6) 0%, transparent 40%),
+        #f8f8fa;
+      padding-bottom: 64px;
+    }
+
+    .pastel-services-wrap {
+      position: relative;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(246, 215, 224, 0.65) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(198, 234, 232, 0.7) 0%, transparent 45%),
+        radial-gradient(circle at 50% 88%, rgba(243, 234, 207, 0.65) 0%, transparent 50%),
+        #f7f7fa;
+      padding: 88px 0;
+    }
+
+    /* ---------- Navbar ---------- */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #27273f 0%, #5b46e5 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--text-main);
+      transition: background-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .icon-btn:hover {
+      background-color: rgba(91, 70, 229, 0.1);
+      color: var(--accent);
+    }
+
+    .icon-btn.profile-pill {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .icon-btn.profile-pill:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--text-main);
+    }
+
+    /* ---------- Hero Banner ---------- */
+    .page-title-block {
+      text-align: center;
+      padding: 46px 0 26px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .page-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.25rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      color: var(--text-main);
+    }
+
+    /* ---------- About / Intro Section ---------- */
+    .about-section {
+      padding: 76px 0 44px;
+      background: #ffffff;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .about-heading {
+      font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.16;
+      margin-bottom: 20px;
+      color: var(--text-main);
+    }
+
+    .about-text {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(91, 70, 229, 0.24);
+    }
+
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-main);
+      padding: 10px 4px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s ease, gap 0.2s ease;
+    }
+
+    .btn-link:hover {
+      color: var(--accent);
+      gap: 12px;
+    }
+
+    /* Organic Lavender Blob Portrait */
+    .portrait-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 360px;
+    }
+
+    .blob-back {
+      position: relative;
+      width: 390px;
+      max-width: 100%;
+      aspect-ratio: 1.06 / 1;
+      background: var(--blob-bg);
+      border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .blob-photo-frame {
+      width: 94%;
+      height: 92%;
+      background: linear-gradient(160deg, #f3f2f8 0%, #e6e4f0 100%);
+      border-radius: 48% 52% 44% 56% / 56% 42% 58% 44%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+    }
+
+    .blob-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .avatar-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #463a9c;
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    /* ---------- Stats Row ---------- */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 52px 0 24px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #3f3f46;
+      flex-shrink: 0;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    /* ---------- Services Grid ---------- */
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--text-main);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 30px 28px;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      background: #fcfcfd;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--text-main);
+    }
+
+    .service-card h3 {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .service-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .card-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: gap 0.2s ease;
+    }
+
+    .card-read-more:hover {
+      gap: 10px;
+    }
+
+    /* ---------- Featured Projects / Collaborations (4x2 Grid) ---------- */
+    .featured-section {
+      padding: 84px 0 92px;
+      background: #ffffff;
+    }
+
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    .logo-tile {
+      min-height: 152px;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      background: #ffffff;
+    }
+
+    .logo-tile:hover {
+      background-color: #f8f7ff;
+    }
+
+    .logo-tile:nth-child(4n) {
+      border-right: none;
+    }
+
+    .logo-tile:nth-child(n+5) {
+      border-bottom: none;
+    }
+
+    .tile-wordmark {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #1e1e24;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tile-wordmark.serif {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+      letter-spacing: 0;
+    }
+
+    .tile-wordmark.mono {
+      letter-spacing: 0.14em;
+      font-weight: 400;
+      font-size: 1.15rem;
+    }
+
+    .tile-wordmark.italic {
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    .tile-sub {
+      font-size: 0.74rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #f6f6f9;
+      border-top: 1px solid var(--border-light);
+      padding: 64px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr 0.85fr;
+      gap: 36px;
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .footer-bio {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      margin-top: 14px;
+      max-width: 240px;
+      line-height: 1.65;
+    }
+
+    .footer-col h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .footer-col p,
+    .footer-col a {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-light);
+      line-height: 1.75;
+      transition: color 0.2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--accent);
+    }
+
+    .footer-socials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 26px;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    /* ---------- Modal ---------- */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 560px;
+      width: 100%;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
+      position: relative;
+      animation: popIn 0.2s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .modal-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .modal-body ul {
+      margin: 12px 0 0 18px;
+    }
+
+    .modal-body li {
+      margin-bottom: 6px;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .about-text {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-row {
+        justify-content: center;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .logo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .logo-tile:nth-child(4n) {
+        border-right: 1px solid var(--border-light);
+      }
+
+      .logo-tile:nth-child(2n) {
+        border-right: none;
+      }
+
+      .logo-tile:nth-child(n+5) {
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .logo-tile:nth-child(n+7) {
+        border-bottom: none;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links,
+      .nav-actions {
+        display: none;
+      }
+
+      .nav-links.mobile-open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 74px;
+        left: 24px;
+        right: 24px;
+        background: #ffffff;
+        padding: 20px;
+        border-radius: var(--radius-md);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+        z-index: 99;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO & NAVIGATION -->
+  <header class="pastel-hero-wrap" id="home">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#home" class="brand">
+          <!-- <span class="brand-mark">JD</span> -->
+          <span class="logo">Jacob Daniel</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about" class="active">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about" onclick="openExtraModal('leadership')">Leadership</a></li>
+          <li><a href="#contact" onclick="openExtraModal('contact')">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button class="icon-btn profile-pill" title="Education & Credentials" onclick="openExtraModal('education')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <a class="icon-btn" href="https://github.com/daniel-jacob-ux" target="_blank" rel="noopener" title="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </a>
+          <a class="icon-btn" href="mailto:jacobdanielemaeyak@gmail.com" title="Email Jacob">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </a>
+          <a class="icon-btn" href="https://deqson.com.ng" target="_blank" rel="noopener" title="Deqson Platform">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+        </div>
+
+        <button class="mobile-toggle" aria-label="Toggle menu" onclick="document.getElementById('navLinks').classList.toggle('mobile-open')">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </nav>
+
+      <div class="page-title-block">
+        <span class="eyebrow">Jacob Daniel</span>
+        <h1 class="page-title">About me</h1>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT / INTRO SECTION -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="eyebrow">I am Jacob</span>
+          <h2 class="about-heading">I am a software developer/enterprenuer based in Nigeria</h2>
+          <p class="about-text">
+            I specialize in Python, Django, Django REST Framework, database architecture, and AI service integration. Currently pursuing a BSc in Computer Science at University of the People alongside a B.Eng. in Marine Engineering at AKSU, I build scalable backend systems for academic and e-commerce platforms—including Deqson, Krave, and Luna’s Kitchen—while delivering operational business intelligence with Power BI and Excel.
+          </p>
+          <div class="cta-row">
+            <a href="#services" class="btn-primary">
+              My services
+              <span aria-hidden="true">→</span>
+            </a>
+            <button class="btn-link" onclick="openExtraModal('contact')">
+              Let's talk now
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="portrait-wrap">
+          <div class="blob-back">
+            <div class="blob-photo-frame">
+               <img src="image2.jpg" alt="Jacob Daniel" />
+              <!-- <div class="avatar-placeholder">
+                <svg width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="#5b46e5" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 20a6 6 0 0 0-12 0"/>
+                  <circle cx="12" cy="10" r="4"/>
+                  <circle cx="12" cy="12" r="10"/>
+                </svg>
+                <span style="margin-top: 10px; font-weight: 700; font-size: 0.95rem;">Jacob Daniel</span>
+                <span style="font-size: 0.76rem; color: #71717a;">Python • Django • Power BI</span>
+              </div> -->
+              <div class="avatar-badge">Bonny Island, Nigeria</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 STATS ROW -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <div>
+            <div class="stat-value">3.67 / 4.0</div>
+            <div class="stat-label">BSc Computer Science GPA</div>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h6"/></svg>
+          </div>
+          <div>
+            <div class="stat-value">4.52 / 5.0</div>
+            <div class="stat-label">B.Eng. Marine Eng. CGPA</div>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div>
+            <div class="stat-value">2+ Platforms</div>
+            <div class="stat-label">Backend &amp; BI Projects</div>
+          </div>
+        </div>
+
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          </div>
+          <div>
+            <div class="stat-value">1st Place</div>
+            <div class="stat-label">NLNG State Science Quiz</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <section class="pastel-services-wrap" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Services</span>
+        <h2 class="section-title">My technical services</h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+          </div>
+          <div>
+            <h3>Backend &amp; API Development</h3>
+            <p>
+              Architecting scalable server-side applications, RESTful APIs, authentication systems, and business workflows using Python, Django, and Django REST Framework.
+            </p>
+            <button class="card-read-more" onclick="openServiceModal('backend')">Read more →</button>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+          </div>
+          <div>
+            <h3>Database Design &amp; Optimization</h3>
+            <p>
+              Designing normalized relational schemas, writing efficient queries, and managing persistent application data across PostgreSQL and MySQL environments.
+            </p>
+            <button class="card-read-more" onclick="openServiceModal('database')">Read more →</button>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+          </div>
+          <div>
+            <h3>Data Analytics &amp; BI Dashboards</h3>
+            <p>
+              Transforming raw operational and sales datasets into interactive Power BI dashboards, DAX metrics, and clear Microsoft Excel executive reports.
+            </p>
+            <button class="card-read-more" onclick="openServiceModal('analytics')">Read more →</button>
+          </div>
+        </article>
+
+        <article class="service-card">
+          <div class="service-icon-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+          </div>
+          <div>
+            <h3>AI &amp; Third-Party Integrations</h3>
+            <p>
+              Integrating intelligent AI APIs and external third-party services into data-driven web platforms to power smart advisory and automated workflows.
+            </p>
+            <button class="card-read-more" onclick="openServiceModal('ai')">Read more →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS & COLLABORATIONS (4x2 GRID) -->
+  <section class="featured-section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Portfolio &amp; Experience</span>
+        <h2 class="section-title">My featured projects &amp; work</h2>
+      </div>
+
+      <div class="logo-grid">
+        <div class="logo-tile" onclick="openProjectModal('deqson')">
+          <div class="tile-wordmark">
+            <span style="color: var(--accent);">///</span> Deqson 
+          </div>
+          <span class="tile-sub">Academic Intelligence Platform</span>
+        </div>
+
+        <div class="logo-tile" onclick="openProjectModal('krave')">
+          <div class="tile-wordmark mono">Idara</div>
+          <span class="tile-sub">Multi-Vendor E-Commerce</span>
+        </div>
+
+        <div class="logo-tile" onclick="openProjectModal('lunas')">
+          <div class="tile-wordmark serif">Luna’s Kitchen</div>
+          <span class="tile-sub">Online Food Ordering</span>
+        </div>
+
+        <div class="logo-tile" onclick="openProjectModal('zamam')">
+          <div class="tile-wordmark">Zamam</div>
+          <span class="tile-sub">OML-29 Power BI Analysis</span>
+        </div>
+
+        <div class="logo-tile" onclick="openProjectModal('ush')">
+          <div class="tile-wordmark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 20 2 20"/></svg>
+            USH.Dev
+          </div>
+          <span class="tile-sub">Software Dev Internship</span>
+        </div>
+
+        <div class="logo-tile" onclick="openProjectModal('kaggle')">
+          <div class="tile-wordmark italic">InsightBI</div>
+          <span class="tile-sub">Kaggle &amp; Sales Dashboards</span>
+        </div>
+
+        <div class="logo-tile" onclick="openProjectModal('uopeople')">
+          <div class="tile-wordmark mono">UOPEOPLE</div>
+          <span class="tile-sub">BSc Computer Science (3.67 GPA)</span>
+        </div>
+
+        <div class="logo-tile" onclick="openProjectModal('aksu')">
+          <div class="tile-wordmark serif">AKSU<br/>Marine</div>
+          <span class="tile-sub">B.Eng. Engineering (4.52 CGPA)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand">
+            <span class="brand-mark">JD</span>
+            <span>Jacob Daniel</span>
+          </a>
+          <p class="footer-bio">
+            I am Jacob — a backend developer and data analyst based in Port Harcourt, Nigeria.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>My location</h4>
+          <p>Port Harcourt, Rivers State</p>
+          <p>Nigeria</p>
+          <a href="#about" onclick="openExtraModal('leadership')">Leadership &amp; Music →</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Need help?</h4>
+          <a href="tel:+2349135885477">Phone: +234 913 588 5477</a>
+          <a href="mailto:jacobdanielemaeyak@gmail.com">Email: jacobdanielemaeyak@gmail.com</a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Follow me</h4>
+          <div class="footer-socials">
+            <a class="icon-btn" href="https://github.com/daniel-jacob-ux" target="_blank" rel="noopener" title="GitHub">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            </a>
+            <a class="icon-btn" href="https://deqson.com.ng" target="_blank" rel="noopener" title="Deqson">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </a>
+            <a class="icon-btn" href="mailto:jacobdanielemaeyak@gmail.com" title="Email">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="copyright">© 2026 Jacob Daniel. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" aria-label="Close modal" onclick="closeModal()">×</button>
+      <span class="modal-tag" id="modalTag">Details</span>
+      <h3 class="modal-title" id="modalTitle">Title</h3>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const modalData = {
+      services: {
+        backend: {
+          tag: 'Technical Service',
+          title: 'Backend & API Development',
+          html: `
+            <p>End-to-end backend engineering tailored for web applications, SaaS tools, and e-commerce platforms.</p>
+            <ul>
+              <li><strong>Core Stack:</strong> Python, Django, Django REST Framework (DRF), PHP</li>
+              <li><strong>Capabilities:</strong> REST API development, API authentication, role-based access, and application architecture</li>
+              <li><strong>Proven Delivery:</strong> Built backend workflows for Deqson, Krave, and Luna’s Kitchen</li>
+            </ul>`
+        },
+        database: {
+          tag: 'Technical Service',
+          title: 'Database Design & Optimization',
+          html: `
+            <p>Structured relational data modeling built for integrity, speed, and maintainability.</p>
+            <ul>
+              <li><strong>Databases:</strong> PostgreSQL, MySQL</li>
+              <li><strong>Capabilities:</strong> Schema design, complex query authoring, data migrations, and query optimization</li>
+              <li><strong>Experience:</strong> Hands-on MySQL integration during USH Engineering Ventures internship and PostgreSQL/Django project models</li>
+            </ul>`
+        },
+        analytics: {
+          tag: 'Technical Service',
+          title: 'Data Analytics & Business Intelligence',
+          html: `
+            <p>Turning operational and commercial records into clear visual intelligence for decision-makers.</p>
+            <ul>
+              <li><strong>Tools:</strong> Microsoft Power BI, DAX, Microsoft Excel</li>
+              <li><strong>Capabilities:</strong> Data cleaning &amp; transformation, KPI modeling, dashboard design, and operational reporting</li>
+              <li><strong>Industry Impact:</strong> Developed the OML-29 Production Ramp-Up Power BI dashboard for Zamam Offshore Services Limited</li>
+            </ul>`
+        },
+        ai: {
+          tag: 'Technical Service',
+          title: 'AI & Third-Party Integrations',
+          html: `
+            <p>Connecting web applications to modern AI models and external service ecosystems.</p>
+            <ul>
+              <li><strong>Focus:</strong> AI API integration, third-party service connectivity, and data-driven application logic</li>
+              <li><strong>Use Case:</strong> Exploring AI-driven academic advisory and performance alerts inside Deqson</li>
+            </ul>`
+        }
+      },
+      projects: {
+        deqson: {
+          tag: 'Founder / Backend Developer • deqson.com.ng',
+          title: 'DEQSON — Daily Excellence Quest',
+          html: `
+            <p>An academic management and intelligence platform connecting students and lecturers to support planning and performance tracking.</p>
+            <ul>
+              <li>Building CGPA computation, academic progress tracking, study planning, and assessment tools</li>
+              <li>Developing lecturer-facing electronic attendance, course communication, and material distribution</li>
+              <li>Integrating AI-driven academic advisory and early warning performance monitoring</li>
+              <li><strong>Stack:</strong> Python, Django, Django REST Framework, PostgreSQL, AI APIs</li>
+              <strong>Link </strong><a blank href="deqson.com.ng">See work</a>
+            </ul>`
+        },
+        krave: {
+          tag: 'Commissioned Software Project',
+          title: 'Idara — Multi-Vendor E-Commerce Platform',
+          html: `
+            <p>Contributing to the backend foundation of an online marketplace connecting independent vendors with shoppers.</p>
+            <ul>
+              <li>Designing vendor application and onboarding workflows</li>
+              <li>Developing product-listing, marketplace ordering, and transaction pipelines</li>
+              <li>Planning administrative oversight and vendor-management capabilities</li>
+            </ul>`
+        },
+        lunas: {
+          tag: 'Client Software Project',
+          title: 'LUNA’S KITCHEN — Online Food Ordering Platform',
+          html: `
+            <p>Backend architecture for an online food-ordering and sales platform.</p>
+            <ul>
+              <li>Supporting product-catalogue management and customer ordering workflows</li>
+              <li>Designing backend logic to coordinate business operations and order tracking</li>
+            </ul>`
+        },
+        zamam: {
+          tag: 'Industry Project • OML-29 Ramp Up 2025',
+          title: 'Zamam Offshore Services Limited — Power BI Analysis',
+          html: `
+            <p>Personally developed an operational Power BI dashboard using real project data supplied by a Zamam technical specialist.</p>
+            <ul>
+              <li>Analyzed well-production performance and execution across completed, partially executed, and pending jobs</li>
+              <li>Tracked Ramp-up, Adhoc, and Flowline work scopes</li>
+              <li>Visualized project progress, operational bottlenecks, and action-plan distribution</li>
+            </ul>`
+        },
+        ush: {
+          tag: 'Internship • Aug 2024 – Jan 2025',
+          title: 'USH Engineering Ventures — Software Dev Intern',
+          html: `
+            <p>Collaborated with the company founder on software development and digital product management in Port Harcourt.</p>
+            <ul>
+              <li>Wrote PHP code for application development tasks and worked directly with MySQL queries</li>
+              <li>Gained practical exposure to APIs, backend service communication, and product workflows</li>
+            </ul>`
+        },
+        kaggle: {
+          tag: 'Independent BI Projects',
+          title: 'E-Commerce & Sales Intelligence Dashboards',
+          html: `
+            <p>End-to-end exploratory data analysis and reporting built from Kaggle datasets.</p>
+            <ul>
+              <li>Cleaned, transformed, and modeled multi-table sales data</li>
+              <li>Built interactive Microsoft Excel and Power BI dashboards tracking revenue, profitability, product performance, and customer trends</li>
+            </ul>`
+        },
+        uopeople: {
+          tag: 'Education • 2026 – 2030 (Expected)',
+          title: 'University of the People — BSc Computer Science',
+          html: `
+            <p>Pursuing an accredited online Bachelor of Science in Computer Science alongside engineering studies.</p>
+            <ul>
+              <li><strong>Current GPA:</strong> 3.67 / 4.0</li>
+              <li><strong>Certifications:</strong> Python for Web Dev (Django) &amp; Teens Tech Boot Camp (Cedars Productivity Centre), Office Solutions (ACE / NLNG), Business Admin (NLNG YRC)</li>
+            </ul>`
+        },
+        aksu: {
+          tag: 'Education • 2023 – 2028 (Expected)',
+          title: 'Akwa Ibom State University — B.Eng. Marine Engineering',
+          html: `
+            <p>Strong quantitative and engineering foundation supporting analytical problem-solving.</p>
+            <ul>
+              <li><strong>Current CGPA:</strong> 4.52 / 5.0</li>
+              <li><strong>Relevant Coursework:</strong> Engineering Mathematics I–IV, Engineering Statistics &amp; Data Analytics, Intro to AI &amp; Machine Learning, Engineering Economics, Thermodynamics, Fluid Mechanics</li>
+            </ul>`
+        }
+      },
+      extra: {
+        education: {
+          tag: 'Academic & Training Profile',
+          title: 'Education & Certifications',
+          html: `
+            <ul>
+              <li><strong>University of the People:</strong> BSc Computer Science (GPA: 3.67/4.0, Expected 2030)</li>
+              <li><strong>Akwa Ibom State University:</strong> B.Eng. Marine Engineering (CGPA: 4.52/5.0, Expected 2028)</li>
+              <li><strong>Bonny National Grammar School:</strong> WAEC &amp; NECO (2023) — 1st Place, NLNG Rivers State Science Quiz Competition (2022)</li>
+              <li><strong>Training:</strong> Django Web Development (Cedars), HTML/CSS/JS Boot Camp, Microsoft Office (ACE/NLNG), Business Admin (NLNG YRC)</li>
+            </ul>`
+        },
+        leadership: {
+          tag: 'Campus, Awards & Music',
+          title: 'Leadership, Achievements & Performance',
+          html: `
+            <ul>
+              <li><strong>Team Lead — Data Team, DLCF AKSU (2026–Present):</strong> Managing membership, attendance, financial, and event records</li>
+              <li><strong>PlayHouse Lead / Drama Director, DLCF AKSU (2026–Present):</strong> Directing creative and theatrical productions</li>
+              <li><strong>Team Leader — ENT 312 Venture Creation, AKSU:</strong> Led a 10-person team pitching Deqson (scored &gt;25/30)</li>
+              <li><strong>Music:</strong> Senior Keyboardist at RCCG Dominion Parish (2021–Present) &amp; Orchestra Violinist (King Perekule Palace Carol Service, Dec 2023)</li>
+            </ul>`
+        },
+        contact: {
+          tag: 'Available for Backend & BI Roles',
+          title: 'Let’s Work Together',
+          html: `
+            <p>Reach out to discuss backend development, API architecture, or Power BI analytics projects.</p>
+            <ul>
+              <li><strong>Email:</strong> <a href="mailto:jacobdanielemaeyak@gmail.com" style="color:var(--accent);font-weight:600;">jacobdanielemaeyak@gmail.com</a></li>
+              <li><strong>Phone:</strong> <a href="tel:+2349135885477" style="color:var(--accent);font-weight:600;">+234 913 588 5477</a></li>
+              <li><strong>GitHub:</strong> <a href="https://github.com/daniel-jacob-ux" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;">github.com/daniel-jacob-ux</a></li>
+              <li><strong>Location:</strong> Port Harcourt, Rivers State, Nigeria</li>
+            </ul>`
+        }
+      }
+    };
+
+    function showModal(data) {
+      document.getElementById('modalTag').textContent = data.tag;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBody').innerHTML = data.html;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function openServiceModal(key) { showModal(modalData.services[key]); }
+    function openProjectModal(key) { showModal(modalData.projects[key]); }
+    function openExtraModal(key) { showModal(modalData.extra[key]); }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+</body>
+</html>
